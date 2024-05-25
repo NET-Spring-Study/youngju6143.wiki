@@ -4,6 +4,7 @@
 
 - `@PersistenceContext` : 엔티티 매니저( `EntityManager` ) 주입
 - `@PersistenceUnit` : 엔티티 매니저 팩토리( `EntityManagerFactory` ) 주입
+- sql은 테이블을 대상, jpql은 엔티티를 대상으로 쿼리 짬
 
 ### 트러블 슈팅
 - `@RunWith(SpringRunner.class)` : 스프링과 테스트 통합
@@ -34,11 +35,10 @@ JUnit5에서는 지원을 안 함 <br/>
 `*assertThrows*(NotEnoughStockException.class, () -> {orderService.order(member.getId(), item.getId(), orderCount);});`
 
 - 쿼리 생성할 때
-- `List<Order> resultList = em.createQuery("select o from Order o join o.member m" +
+    - `List<Order> resultList = em.createQuery("select o from Order o join o.member m" +
 " where o.status = :status" + 
 " and m.name like :name", Order.class).getResultList();`
-
-“ 뒤에 띄어쓰기 주의!!
+    - “ 뒤에 띄어쓰기 주의!!
 
 ### 동적 쿼리 작성
 
