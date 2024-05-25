@@ -33,7 +33,7 @@ JUnit5에서는 오류가 나서 <br/>
 JUnit5에서는 지원을 안 함 <br/>
 `*assertThrows*(NotEnoughStockException.class, () -> {orderService.order(member.getId(), item.getId(), orderCount);});`
 
-
+- 쿼리 생성할 때
 - `List<Order> resultList = em.createQuery("select o from Order o join o.member m" +
 " where o.status = :status" + 
 " and m.name like :name", Order.class).getResultList();`
